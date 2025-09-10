@@ -25,8 +25,8 @@ const float Ki = 0.0003;
 const float Kd = 0.2;
 const float kv = 0.07; //velocity constant
 int p,d,u,vbase;
-long i;//integral 
-int p_old;
+long i = 0; // integral
+int p_old = 0;
 void drive(int L, int R);
 void setup() {
   Serial.begin(9600);
@@ -53,7 +53,8 @@ void loop() {
   p=-7*sensorValues[0]-5*sensorValues[1]-3*sensorValues[2]-1*sensorValues[3]
   +1*sensorValues[4]+3*sensorValues[5]+5*sensorValues[6]+7*sensorValues[7];
 
-  i+=p; //Calcular error integral
+  i += p;
+  i = constrain(i, -10000, 10000); // Limita el término integral
   d=p-p_old; //Calcular error derivativo
   p_old=p;
   
